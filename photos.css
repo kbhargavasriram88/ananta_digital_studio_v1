@@ -1,0 +1,21 @@
+/* AI-generated sample contact sheet: six independently framed photo tiles.
+   Container units preserve each tile's aspect ratio across responsive layouts. */
+.photo{position:relative;overflow:hidden;container-type:size;background-image:none!important}
+.photo:before{content:"";position:absolute;width:max(100%,200cqh);height:max(100%,50cqw);left:50%;top:50%;transform:translate(-50%,-50%);background-image:url("images/studio-samples.png");background-image:image-set(url("images/studio-samples.webp") type("image/webp"), url("images/studio-samples.png") type("image/png"));background-size:200% 300%;background-repeat:no-repeat}
+.photo.wedding:before{background-position:0 0}
+.photo.bridal:before{background-position:100% 0}
+.photo.engagement:before{background-position:0 50%}
+.photo.events:before{background-position:100% 50%}
+.photo.portrait:before{background-position:0 100%}
+.photo.studio:before{background-position:100% 100%}
+.hero-media .photo.wedding:before{left:auto;right:0;transform:translateY(-50%)}
+
+/* The smaller sheet covers one-density phone screens without changing tile framing. */
+@media (max-width: 479px) and (max-resolution: 1dppx) {
+  .photo:before {
+    background-image: image-set(url("images/studio-samples-1120.webp") type("image/webp"), url("images/studio-samples.png") type("image/png"));
+  }
+}
+
+.uploaded-photo:before { content: none; }
+.uploaded-photo img { width: 100%; height: 100%; object-fit: cover; }
