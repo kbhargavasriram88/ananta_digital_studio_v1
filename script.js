@@ -127,7 +127,7 @@
   function openItem(item) {
     const opening = lightbox.hidden;
     current = item;
-    const capText = item.querySelector(".gallery-label strong, [data-te]")?.textContent || "";
+    const capText = (item.querySelector(".gallery-label strong") || item.querySelector("[data-te]"))?.textContent || "";
     caption.textContent = capText;
     clearVideoBox();
     const isVideo = item.dataset.mediaType === "video" && item.dataset.videoUrl;
