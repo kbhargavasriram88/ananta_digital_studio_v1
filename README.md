@@ -23,15 +23,17 @@ If Python is unavailable, use VS Code's Live Server on your own computer and nav
 This intentionally public, client-side demo login is only for demonstrating the workflow; do not use real credentials or customer records. Source code contains the demo credentials.
 
 ## Public website
-Home, About, Services, Gallery, Packages and Contact. Light and dark themes, English and Telugu, local AI-generated sample imagery, filterable gallery and lightbox, sample pricing and testimonials. An active, non-expired demo offer appears on Home and Packages.
+Home, About, Services, Products (Photo frames, Laminations, Flex banners, Albums & Gifts), Gallery (Photos & Video links), Packages and Contact. Light and dark themes, English and Telugu, bundled sample photography, external HTTPS/Google Drive/YouTube/Vimeo media link support, filterable gallery and lightbox, sample pricing and testimonials. An active, non-expired demo offer appears on Home and Packages.
 
 ## Admin modules
 - Dashboard: live local counts and recent enquiries / booking status.
 - Customer enquiries: list, search, filter, add, edit, delete and convert to pending bookings.
 - Bookings: create, update status, search, filter and delete sample bookings.
-- Services: create/edit/delete, bilingual description, sample photo, publish/hide.
+- Booking calendar: interactive monthly calendar, busy/multi-booking indicators, day agenda panel, inline status updates and one-click booking creation for any date.
+- Services: create/edit/delete, bilingual description, fallback sample photo or external HTTPS/Google Drive image link, publish/hide.
+- Products & flex: manage photo frames, laminations, flex banners, albums & gifts with sizes, starting prices, external image links and publish/hide.
 - Packages and pricing: example prices, features, service association, publish/hide.
-- Gallery: category, bilingual captions, sample photo or local JPEG/PNG/WebP upload up to 600 KB; publish/hide.
+- Gallery: photo & video entries using external HTTPS/Google Drive image links and YouTube/Vimeo/Drive/MP4/Instagram video links (no heavy local image uploads); category & publish/hide controls.
 - Testimonials: bilingual example reviews, rating and publish/hide.
 - Offers: demo percentage, code, expiry and publish/hide. No payment or automatic checkout discount.
 - Website settings: studio name, location, hours, social and contact details, home headline, JSON export and reset.
@@ -52,7 +54,7 @@ Data is stored only in browser localStorage, scoped to the website origin and br
 - No payments, automatic discounts, email delivery, booking confirmation or multi-user sync is implemented. This is a client-side prototype.
 
 ## Source
-- index.html, about.html, services.html, gallery.html, packages.html, contact.html — public pages
+- index.html, about.html, services.html, products.html, gallery.html, packages.html, contact.html — public pages
 - styles.css, script.js, config.js — public design and interactions
 - admin.html, admin.css, admin.js — admin workspace
 - demo-seed.js, demo-store.js, demo-public.js — shared data and public content integration

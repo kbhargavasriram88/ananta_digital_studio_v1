@@ -18,4 +18,22 @@
 }
 
 .uploaded-photo:before { content: none; }
-.uploaded-photo img { width: 100%; height: 100%; object-fit: cover; }
+.uploaded-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Dedicated product & flex banner sample photography tiles. */
+.photo.frames:before,
+.photo.lamination:before,
+.photo.flex:before,
+.photo.gifts:before {
+  width: 100%;
+  height: 100%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-size: cover;
+  background-position: center;
+}
+.photo.frames:before { background-image: url("images/product-frames.webp"); }
+.photo.lamination:before { background-image: url("images/product-lamination.webp"); }
+.photo.flex:before { background-image: url("images/product-flex.webp"); }
+.photo.gifts:before { background-image: url("images/product-gifts.webp"); }

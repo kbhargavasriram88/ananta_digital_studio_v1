@@ -37,9 +37,25 @@ body[lang=te] .accent{font-style:normal}
 /* Allow localized and editable content to wrap inside its grid or flex track. */
 .nav > .brand, .brand > span:last-child, .booking-form > *, .lightbox-caption { min-width: 0; }
 .brand-mark { flex: none; }
-.brand-name, main, .footer { overflow-wrap: anywhere; }
+.brand-name { white-space: nowrap; }
+main, .footer { overflow-wrap: anywhere; }
+@media (min-width: 375px) { .brand-name.custom-brand { font-size: 19px; } }
 .hero-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr); }
-.service-grid, .gallery-grid, .price-grid, .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.product-grid { display: grid; gap: 23px; }
+.service-grid, .product-grid, .gallery-grid, .price-grid, .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.product-card { background: var(--surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.product-card[hidden] { display: none; }
+.product-card .image-shell { overflow: hidden; }
+.product-card .photo { aspect-ratio: 1.35; transition: transform .55s; }
+.product-card:hover .photo { transform: scale(1.035); }
+.product-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.product-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.product-price { font-family: Georgia, serif; font-size: 18px; font-weight: 600; color: var(--accent-strong); white-space: nowrap; }
+.product-body h3 { font-size: 28px; }
+.product-meta { font-size: 12px; font-weight: 650; color: var(--ink); padding: 6px 10px; background: var(--bg); border: 1px solid var(--line); width: fit-content; max-width: 100%; }
+.product-body p { font-size: 14px; }
+.media-badge { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 5px 11px; border-radius: 999px; background: rgba(23, 20, 16, .84); color: #fff8ed; font-size: 11px; font-weight: 700; letter-spacing: .04em; border: 1px solid rgba(255, 248, 237, .22); pointer-events: none; }
+body.locked .floating-wa { display: none; }
 .reviews, .booking-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .public-offers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .text-link { max-width: 100%; }
@@ -77,7 +93,11 @@ html:has(body.locked) { overflow: hidden; }
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
 }
+.lightbox-media { position: relative; min-height: 0; display: grid; place-items: center; }
 .lightbox .photo { width: 100%; max-height: min(73vh, 100%); }
+.lightbox-video { width: 100%; aspect-ratio: 16 / 9; max-height: min(73vh, 100%); background: #1a1512; border: 1px solid #3c332b; overflow: hidden; display: grid; place-items: center; }
+.lightbox-video iframe, .lightbox-video video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.lightbox-video.external { position: relative; aspect-ratio: auto; max-height: none; background: transparent; border: 0; padding: 12px 0 4px; overflow: visible; }
 .lightbox-info { padding: 8px 0 0; }
 .lightbox-caption { overflow-wrap: anywhere; }
 .lightbox-controls { flex: none; }
@@ -89,6 +109,11 @@ html:has(body.locked) { overflow: hidden; }
   line-height: 1;
 }
 .lightbox-controls button:focus-visible, .lightbox-close:focus-visible { outline-color: #fff; }
+
+@media (max-width: 1160px) {
+  .nav-links { gap: 16px; }
+  .nav { gap: 16px; }
+}
 
 @media (max-width: 1100px) {
   .wrap { --gutter: 24px; }
@@ -135,7 +160,8 @@ html:has(body.locked) { overflow: hidden; }
 @media (max-width: 800px) {
   .wrap { --gutter: 17px; }
   .hero-grid, .price-grid, .reviews { grid-template-columns: minmax(0, 1fr); }
-  .service-grid, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-grid, .product-grid, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-grid { gap: 14px; }
   .process-grid { grid-template-columns: minmax(0, 1fr); }
   .page-hero h1 { font-size: clamp(2.5rem, 8vw, 4.65rem); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -146,16 +172,20 @@ html:has(body.locked) { overflow: hidden; }
   .hero-copy h1 { font-size: clamp(2.5rem, 11vw, 3.05rem); }
   .hero-copy { padding-inline: clamp(16px, 6vw, 25px); }
   .media-credit { inset-inline: 12px; bottom: 12px; gap: 10px; }
-  .service-grid, .gallery-grid, .booking-form { grid-template-columns: minmax(0, 1fr); }
+  .hero-media .media-credit { padding-right: 54px; }
+  .service-grid, .product-grid, .gallery-grid, .booking-form { grid-template-columns: minmax(0, 1fr); }
+  .product-body { padding: 20px; }
   .price-card, .contact-info, .booking-form { padding: clamp(16px, 5vw, 24px); }
   .floating-wa { --float-offset: 15px; }
 }
 
 @media (max-width: 374px) {
-  .nav .brand-name { font-size: 18px; }
-  .nav .brand-mark { width: 30px; height: 30px; font-size: 23px; }
-  .nav .brand-sub { font-size: 7px; }
-  .nav-actions { gap: 5px; }
+  .nav { gap: 6px; }
+  .nav .brand { gap: 6px; }
+  .nav .brand-name { font-size: 16.5px; letter-spacing: .01em; }
+  .nav .brand-mark { width: 28px; height: 28px; font-size: 21px; }
+  .nav .brand-sub { font-size: 6.5px; letter-spacing: .1em; }
+  .nav-actions { gap: 4px; }
 }
 
 @media (max-height: 480px) {
